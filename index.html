@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiTienda | Compra Directa</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <header class="navbar">
+    <div class="navbar__container">
+      <a href="#" class="navbar__logo" id="logoReset">MiTienda</a>
+
+      <div class="navbar__search">
+        <input 
+          type="text" 
+          id="searchInput" 
+          placeholder="Buscar productos, marcas y más..." 
+        />
+        <button id="searchBtn" aria-label="Buscar">🔍</button>
+      </div>
+
+      <button class="cart-toggle" id="openCartBtn">
+        🛒 Carrito <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+
+    <!-- Barra secundaria: Categorías y ordenamiento -->
+    <div class="navbar__sub">
+      <nav class="categories">
+        <button class="cat-btn active" data-category="todos">Todos</button>
+        <button class="cat-btn" data-category="tecnologia">Tecnología</button>
+        <button class="cat-btn" data-category="hogar">Hogar</button>
+        <button class="cat-btn" data-category="accesorios">Accesorios</button>
+        <button class="cat-btn" data-category="vehiculos">Vehículos</button>
+      </nav>
+
+      <div class="filters-bar">
+        <select id="conditionFilter" aria-label="Filtrar por condición">
+          <option value="todos">Condición: Todas</option>
+          <option value="Nuevo">Nuevo</option>
+          <option value="Usado">Usado</option>
+        </select>
+
+        <select id="sortFilter" aria-label="Ordenar productos">
+          <option value="relevantes">Ordenar: Más relevantes</option>
+          <option value="menor-precio">Menor precio</option>
+          <option value="mayor-precio">Mayor precio</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="main-container">
+    <section class="banner">
+      <div class="banner__text">
+        <h1>Ofertas destacadas de la semana</h1>
+        <p>Compra directo, arma tu carrito y coordina el pago y entrega por WhatsApp.</p>
+      </div>
+    </section>
+
+    <div class="results-info">
+      <span id="resultsCount">Cargando productos...</span>
+    </div>
+
+    <!-- Grilla de productos -->
+    <section id="productsGrid" class="products-grid"></section>
+  </main>
+
+  <!-- Modal de Detalle del Producto (Estilo Facebook Marketplace / Mercado Libre) -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModalBtn" aria-label="Cerrar detalles">✕</button>
+      <div class="modal-content" id="modalContent">
+        <!-- Se llena dinámicamente con JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel lateral del Carrito de Compras -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer__header">
+      <h2>Tu Carrito</h2>
+      <button class="cart-drawer__close" id="closeCartBtn">✕</button>
+    </div>
+
+    <div class="cart-drawer__body" id="cartItemsContainer">
+      <!-- Productos del carrito -->
+    </div>
+
+    <div class="cart-drawer__footer">
+      <div class="cart-total">
+        <span>Total estimado:</span>
+        <strong id="cartTotal">$ 0</strong>
+      </div>
+      <button class="btn-whatsapp-full" id="checkoutWhatsAppBtn">
+        Enviar pedido por WhatsApp
+      </button>
+      <button class="btn-clear-cart" id="clearCartBtn">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <!-- Notificación flotante (Toast) -->
+  <div class="toast" id="toast">Producto agregado al carrito</div>
+
+  <footer class="footer">
+    <p>© 2026 MiTienda - Todos los derechos reservados</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
